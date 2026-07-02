@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SwiftUI First Map</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <p class="kicker">Reference</p>
+  <h1>SwiftUI First Map</h1>
+
+  <div class="inline-grid">
+    <div class="card">
+      <h2>React Native</h2>
+      <pre><code>function Row({ title }) {
+  return &lt;Text&gt;{title}&lt;/Text&gt;
+}</code></pre>
+    </div>
+    <div class="card">
+      <h2>SwiftUI</h2>
+      <pre><code>struct Row: View {
+  let title: String
+
+  var body: some View {
+    Text(title)
+  }
+}</code></pre>
+    </div>
+  </div>
+
+  <h2>Core translations</h2>
+  <ul>
+    <li><strong>Component</strong> → <code>struct Something: View</code></li>
+    <li><strong>Props</strong> → stored constants like <code>let title: String</code></li>
+    <li><strong>Render output</strong> → computed property <code>var body: some View</code></li>
+    <li><strong>JSX children/layout</strong> → nested SwiftUI views like <code>VStack</code>, <code>HStack</code>, <code>Text</code></li>
+    <li><strong>Styling</strong> → chained view modifiers like <code>.font()</code>, <code>.foregroundStyle()</code>, <code>.padding()</code></li>
+  </ul>
+
+  <h2>Expense row skeleton</h2>
+  <pre><code>struct ExpenseRow: View {
+  let merchant: String
+  let amount: Double
+
+  var body: some View {
+    HStack {
+      Text(merchant)
+      Spacer()
+      Text(amount, format: .currency(code: "USD"))
+    }
+  }
+}</code></pre>
+</main>
+</body>
+</html>

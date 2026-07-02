@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swift Optionals</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <p class="kicker">Reference</p>
+  <h1>Swift Optionals</h1>
+
+  <h2>Declare an optional</h2>
+  <pre><code>let note: String? = "Client lunch"
+let receiptURL: String? = nil</code></pre>
+  <p><code>String?</code> means “a <code>String</code>, or no value.”</p>
+
+  <h2>Use if let</h2>
+  <pre><code>if let note {
+  print(note)
+} else {
+  print("No note")
+}</code></pre>
+
+  <h2>Use nil coalescing</h2>
+  <pre><code>let displayNote = note ?? "No note"</code></pre>
+
+  <h2>Optional in a model</h2>
+  <pre><code>struct Expense {
+  let merchant: String
+  let amount: Double
+  let category: String
+  let note: String?
+}</code></pre>
+
+  <h2>TypeScript comparison</h2>
+  <pre><code>// TypeScript
+const note: string | null = null
+const display = note ?? "No note"
+
+// Swift
+let note: String? = nil
+let display = note ?? "No note"</code></pre>
+
+  <h2>Avoid for now</h2>
+  <pre><code>print(note!) // force unwrap: crashes if note is nil</code></pre>
+  <p>Force unwrap only when you are certain a value exists. As a beginner, treat <code>!</code> as a warning sign.</p>
+</main>
+</body>
+</html>

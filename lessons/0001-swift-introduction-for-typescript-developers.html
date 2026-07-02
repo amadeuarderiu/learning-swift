@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 0001 — Swift Introduction</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <p class="kicker">Lesson 0001 · Swift for your expense app</p>
+  <h1>Swift introduction for a TypeScript developer</h1>
+
+  <p>Before SwiftUI, you need the smallest useful slice of Swift: constants, variables, functions, and structs. We’ll model one expense.</p>
+
+  <div class="callout">
+    <strong>Primary source:</strong> Apple’s <a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/thebasics/" target="_blank" rel="noreferrer">Swift Basics</a>. Use it as the official reference for syntax and basic types.
+  </div>
+
+  <h2>1. Constants and variables</h2>
+  <p>Swift’s most important beginner habit: prefer <code>let</code>. Use <code>var</code> only when a value must change.</p>
+
+  <pre><code>let merchant: String = "Coffee Shop"
+let amount: Double = 4.80
+var isReimbursed: Bool = false
+
+isReimbursed = true</code></pre>
+
+  <div class="inline-grid">
+    <div class="card">
+      <h3>TypeScript</h3>
+      <pre><code>const merchant: string = "Coffee"
+let amount: number = 4.8</code></pre>
+    </div>
+    <div class="card">
+      <h3>Swift</h3>
+      <pre><code>let merchant: String = "Coffee"
+var amount: Double = 4.8</code></pre>
+    </div>
+  </div>
+
+  <p>Swift can infer types, so this is also valid:</p>
+  <pre><code>let merchant = "Coffee Shop"  // String
+let amount = 4.80             // Double</code></pre>
+
+  <h2>2. Functions</h2>
+  <p>Swift functions use <code>func</code>, parameter types after names, and <code>-></code> for return type.</p>
+
+  <pre><code>func formatExpense(merchant: String, amount: Double) -> String {
+  return "\(merchant): $\(amount)"
+}
+
+let label = formatExpense(merchant: "Coffee Shop", amount: 4.80)</code></pre>
+
+  <p>The <code>\(...)</code> syntax is string interpolation: Swift’s version of template-literal insertion.</p>
+
+  <h2>3. Structs: your first app model</h2>
+  <p>For your expense app, a single expense is data. In Swift, app data is commonly modeled with a <code>struct</code>.</p>
+
+  <pre><code>struct Expense {
+  let merchant: String
+  let amount: Double
+  let category: String
+}
+
+let coffee = Expense(
+  merchant: "Coffee Shop",
+  amount: 4.80,
+  category: "Food"
+)</code></pre>
+
+  <p>This says: an <code>Expense</code> always has a merchant, amount, and category. Each property has a fixed type.</p>
+
+  <p>Keep the quick reference nearby: <a href="../reference/0001-swift-from-typescript.html">Swift from TypeScript</a>.</p>
+
+  <h2>4. Retrieval check</h2>
+  <p class="small">Try from memory first. Retrieval is what makes this stick.</p>
+
+  <div class="card no-print" id="quiz">
+    <p><strong>Which Swift keyword should you prefer for values that do not change?</strong></p>
+    <button class="quiz-option" data-correct="true">let</button>
+    <button class="quiz-option" data-correct="false">var</button>
+    <button class="quiz-option" data-correct="false">func</button>
+    <p id="feedback" class="feedback"></p>
+  </div>
+
+  <h2>5. Tiny assignment</h2>
+  <p>Open Xcode → File → New → Playground, choose a blank iOS playground, and paste the <code>Expense</code> struct above.</p>
+  <p>Then add one more property:</p>
+  <pre><code>let date: String</code></pre>
+  <p>Create a new <code>Expense</code> value that includes the date. If Swift complains, read the error and ask me about it.</p>
+
+  <div class="callout">
+    Next lesson: we’ll use this <code>Expense</code> model inside a tiny SwiftUI view.
+  </div>
+</main>
+
+<script>
+  const feedback = document.querySelector('#feedback');
+  document.querySelectorAll('.quiz-option').forEach(button => {
+    button.addEventListener('click', () => {
+      const ok = button.dataset.correct === 'true';
+      feedback.textContent = ok
+        ? 'Correct. Prefer let unless the value must change.'
+        : 'Not quite. var changes; func declares a function. Prefer let for constants.';
+      feedback.className = 'feedback ' + (ok ? 'good' : 'bad');
+    });
+  });
+</script>
+</body>
+</html>

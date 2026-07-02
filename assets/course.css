@@ -1,0 +1,55 @@
+@media print {
+  body { background: white; }
+  .no-print { display: none !important; }
+  main { box-shadow: none; margin: 0; max-width: none; }
+}
+
+:root {
+  --ink: #17202a;
+  --muted: #5d6d7e;
+  --paper: #fffdf7;
+  --line: #e6dcc8;
+  --accent: #0b6bcb;
+  --accent-soft: #eaf4ff;
+  --good: #176b3a;
+  --bad: #9f2d20;
+  --code: #f6f2ea;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f3efe6;
+  color: var(--ink);
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  line-height: 1.55;
+}
+
+main {
+  max-width: 860px;
+  margin: 32px auto;
+  padding: 48px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 50px rgba(23, 32, 42, 0.10);
+}
+
+h1, h2, h3 { line-height: 1.15; margin-top: 1.5em; }
+h1 { margin-top: 0; font-size: 2.2rem; letter-spacing: -0.03em; }
+h2 { border-top: 1px solid var(--line); padding-top: 1rem; }
+p, li { font-size: 1.05rem; }
+a { color: var(--accent); }
+.kicker { color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; font-family: ui-sans-serif, system-ui, sans-serif; }
+.card { border: 1px solid var(--line); background: #fffaf0; padding: 1rem 1.2rem; border-radius: 14px; margin: 1rem 0; }
+.callout { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: .8rem 1rem; margin: 1rem 0; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+pre { background: var(--code); padding: 1rem; overflow-x: auto; border-radius: 12px; border: 1px solid var(--line); }
+.inline-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+button { font: inherit; border: 1px solid var(--accent); background: var(--accent); color: white; border-radius: 999px; padding: .55rem .9rem; cursor: pointer; }
+button.secondary { background: white; color: var(--accent); }
+.quiz-option { display: block; width: 100%; text-align: left; margin: .5rem 0; border-radius: 10px; }
+.feedback { font-weight: 700; margin-top: .75rem; }
+.feedback.good { color: var(--good); }
+.feedback.bad { color: var(--bad); }
+.small { color: var(--muted); font-size: .92rem; }

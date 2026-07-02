@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swift from TypeScript</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <p class="kicker">Reference</p>
+  <h1>Swift from TypeScript</h1>
+
+  <h2>Variables</h2>
+  <pre><code>// TypeScript
+const merchant: string = "Coffee"
+let amount: number = 4.8
+
+// Swift
+let merchant: String = "Coffee"
+var amount: Double = 4.8</code></pre>
+
+  <ul>
+    <li><code>let</code> means constant.</li>
+    <li><code>var</code> means mutable variable.</li>
+    <li>Swift types are capitalized: <code>String</code>, <code>Int</code>, <code>Double</code>, <code>Bool</code>.</li>
+  </ul>
+
+  <h2>Type inference</h2>
+  <pre><code>let merchant = "Coffee"   // inferred as String
+let amount = 4.8          // inferred as Double
+let count = 3             // inferred as Int</code></pre>
+
+  <h2>Functions</h2>
+  <pre><code>// TypeScript
+function formatExpense(merchant: string, amount: number): string {
+  return `${merchant}: ${amount}`
+}
+
+// Swift
+func formatExpense(merchant: String, amount: Double) -> String {
+  return "\(merchant): \(amount)"
+}</code></pre>
+
+  <h2>Structs</h2>
+  <pre><code>struct Expense {
+  let merchant: String
+  let amount: Double
+  let category: String
+}</code></pre>
+
+  <p>A Swift <code>struct</code> is a value type. For app models like expenses, structs are usually the default starting point.</p>
+</main>
+</body>
+</html>

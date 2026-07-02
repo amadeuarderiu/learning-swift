@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Swift Arrays for Expenses</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <p class="kicker">Reference</p>
+  <h1>Swift Arrays for Expenses</h1>
+
+  <h2>Create an array</h2>
+  <pre><code>let expenses: [Expense] = [
+  Expense(merchant: "Coffee", amount: 4.80, category: "Food"),
+  Expense(merchant: "Train", amount: 2.90, category: "Transport")
+]</code></pre>
+
+  <h2>Loop over an array</h2>
+  <pre><code>for expense in expenses {
+  print(expense.merchant)
+}</code></pre>
+
+  <h2>Transform with map</h2>
+  <pre><code>let merchants = expenses.map { expense in
+  expense.merchant
+}</code></pre>
+
+  <h2>Filter</h2>
+  <pre><code>let foodExpenses = expenses.filter { expense in
+  expense.category == "Food"
+}</code></pre>
+
+  <h2>Total with reduce</h2>
+  <pre><code>let total = expenses.reduce(0.0) { runningTotal, expense in
+  runningTotal + expense.amount
+}</code></pre>
+
+  <h2>TypeScript comparison</h2>
+  <pre><code>// TypeScript
+const total = expenses.reduce((sum, expense) => {
+  return sum + expense.amount
+}, 0)
+
+// Swift
+let total = expenses.reduce(0.0) { sum, expense in
+  sum + expense.amount
+}</code></pre>
+</main>
+</body>
+</html>

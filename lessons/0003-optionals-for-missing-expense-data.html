@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 0003 — Optionals</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <p class="kicker">Lesson 0003 · Swift for your expense app</p>
+  <h1>Optionals: model missing expense data safely</h1>
+
+  <p>Real expense data is incomplete. Some expenses have notes. Some do not. Swift makes that possibility explicit with <strong>optionals</strong>.</p>
+
+  <div class="callout">
+    <strong>Primary source:</strong> Apple’s <a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/thebasics/#Optionals" target="_blank" rel="noreferrer">Optionals</a> section in the Swift Book.
+  </div>
+
+  <h2>1. The problem: a note may be absent</h2>
+  <p>In TypeScript, you might write <code>string | null</code>. In Swift, you write <code>String?</code>.</p>
+
+  <pre><code>let note: String? = "Client lunch"
+let receiptImageName: String? = nil</code></pre>
+
+  <p><code>nil</code> is Swift’s “no value.” A non-optional <code>String</code> cannot be <code>nil</code>.</p>
+
+  <h2>2. Add an optional to your Expense model</h2>
+  <pre><code>struct Expense {
+  let merchant: String
+  let amount: Double
+  let category: String
+  let note: String?
+}</code></pre>
+
+  <p>Now each expense may have a note, but it does not have to.</p>
+
+  <pre><code>let coffee = Expense(
+  merchant: "Coffee Shop",
+  amount: 4.80,
+  category: "Food",
+  note: nil
+)
+
+let lunch = Expense(
+  merchant: "Sushi Place",
+  amount: 18.50,
+  category: "Food",
+  note: "Team lunch"
+)</code></pre>
+
+  <h2>3. Safely read an optional with <code>if let</code></h2>
+  <p>You cannot use an optional as if it definitely exists. First, unwrap it.</p>
+
+  <pre><code>if let note = lunch.note {
+  print("Note: \(note)")
+} else {
+  print("No note")
+}</code></pre>
+
+  <p>Modern Swift also allows a shorter form when the new name is the same:</p>
+
+  <pre><code>if let note {
+  print("Note: \(note)")
+}</code></pre>
+
+  <h2>4. Provide a fallback with <code>??</code></h2>
+  <p>For display text, the nil-coalescing operator is often perfect.</p>
+
+  <pre><code>let displayNote = coffee.note ?? "No note"
+print(displayNote)</code></pre>
+
+  <p>This is very similar to TypeScript’s <code>??</code>.</p>
+
+  <p>Keep the quick reference nearby: <a href="../reference/0003-swift-optionals.html">Swift Optionals</a>.</p>
+
+  <h2>5. Retrieval check</h2>
+  <p class="small">Answer from memory before clicking.</p>
+
+  <div class="card no-print" id="quiz">
+    <p><strong>What does <code>String?</code> mean in Swift?</strong></p>
+    <button class="quiz-option" data-correct="false">array of strings</button>
+    <button class="quiz-option" data-correct="true">string or nil</button>
+    <button class="quiz-option" data-correct="false">mutable string</button>
+    <p id="feedback" class="feedback"></p>
+  </div>
+
+  <h2>6. Tiny assignment</h2>
+  <p>In your playground:</p>
+  <ol>
+    <li>Add <code>note: String?</code> to your <code>Expense</code> struct.</li>
+    <li>Create one expense with a note and one with <code>nil</code>.</li>
+    <li>Print a display note for each expense using <code>?? "No note"</code>.</li>
+  </ol>
+
+  <div class="callout">
+    Avoid <code>note!</code> for now. Force unwraps can crash your app when the value is <code>nil</code>. Ask me if Swift gives you an optional-related error.
+  </div>
+</main>
+
+<script>
+  const feedback = document.querySelector('#feedback');
+  document.querySelectorAll('.quiz-option').forEach(button => {
+    button.addEventListener('click', () => {
+      const ok = button.dataset.correct === 'true';
+      feedback.textContent = ok
+        ? 'Correct. The question mark marks a value that may be nil.'
+        : 'Not quite. String? means the value is either a String or nil.';
+      feedback.className = 'feedback ' + (ok ? 'good' : 'bad');
+    });
+  });
+</script>
+</body>
+</html>

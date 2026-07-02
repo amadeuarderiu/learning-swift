@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 0002 — Arrays and Totals</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <p class="kicker">Lesson 0002 · Swift for your expense app</p>
+  <h1>Store many expenses and calculate a total</h1>
+
+  <p>Your app will not track one expense. It will track many. This lesson teaches Swift arrays and one useful operation: calculating the total spend.</p>
+
+  <div class="callout">
+    <strong>Primary source:</strong> Apple’s <a href="https://docs.swift.org/swift-book/documentation/the-swift-programming-language/collectiontypes/" target="_blank" rel="noreferrer">Collection Types</a> chapter. Use it for arrays, dictionaries, and sets.
+  </div>
+
+  <h2>1. Start with your model</h2>
+  <p>Use the same idea from lesson 1: an expense is a typed value.</p>
+
+  <pre><code>struct Expense {
+  let merchant: String
+  let amount: Double
+  let category: String
+}</code></pre>
+
+  <h2>2. Make an array of expenses</h2>
+  <p>In Swift, <code>[Expense]</code> means “array of <code>Expense</code> values.”</p>
+
+  <pre><code>let expenses: [Expense] = [
+  Expense(merchant: "Coffee Shop", amount: 4.80, category: "Food"),
+  Expense(merchant: "Train", amount: 2.90, category: "Transport"),
+  Expense(merchant: "Groceries", amount: 32.40, category: "Food")
+]</code></pre>
+
+  <h2>3. Calculate the total</h2>
+  <p>Swift has <code>reduce</code>, just like JavaScript arrays. The initial value comes first.</p>
+
+  <pre><code>let total = expenses.reduce(0.0) { runningTotal, expense in
+  runningTotal + expense.amount
+}
+
+print(total)</code></pre>
+
+  <p>Read this as: “start at <code>0.0</code>; for each expense, return the old total plus that expense’s amount.”</p>
+
+  <div class="card">
+    <h3>TypeScript comparison</h3>
+    <pre><code>const total = expenses.reduce((runningTotal, expense) => {
+  return runningTotal + expense.amount
+}, 0)</code></pre>
+  </div>
+
+  <h2>4. The Swift closure shape</h2>
+  <p>This part is new syntax:</p>
+
+  <pre><code>{ runningTotal, expense in
+  runningTotal + expense.amount
+}</code></pre>
+
+  <p>It is like a TypeScript arrow function body. The keyword <code>in</code> separates parameters from the result.</p>
+
+  <p>Keep the quick reference nearby: <a href="../reference/0002-swift-arrays-for-expenses.html">Swift Arrays for Expenses</a>.</p>
+
+  <h2>5. Retrieval check</h2>
+  <p class="small">Answer from memory before clicking.</p>
+
+  <div class="card no-print" id="quiz">
+    <p><strong>What does <code>[Expense]</code> mean in Swift?</strong></p>
+    <button class="quiz-option" data-correct="false">optional expense value</button>
+    <button class="quiz-option" data-correct="true">array of expenses</button>
+    <button class="quiz-option" data-correct="false">expense dictionary</button>
+    <p id="feedback" class="feedback"></p>
+  </div>
+
+  <h2>6. Tiny assignment</h2>
+  <p>In your playground:</p>
+  <ol>
+    <li>Create an array with at least four expenses.</li>
+    <li>Calculate <code>total</code> using <code>reduce</code>.</li>
+    <li>Create <code>foodExpenses</code> using <code>filter</code>.</li>
+    <li>Calculate <code>foodTotal</code> from <code>foodExpenses</code>.</li>
+  </ol>
+
+  <div class="callout">
+    Ask me for help if the closure syntax feels strange. It is one of the first Swift syntaxes that looks unfamiliar to TypeScript developers.
+  </div>
+</main>
+
+<script>
+  const feedback = document.querySelector('#feedback');
+  document.querySelectorAll('.quiz-option').forEach(button => {
+    button.addEventListener('click', () => {
+      const ok = button.dataset.correct === 'true';
+      feedback.textContent = ok
+        ? 'Correct. Square brackets around a type mean an array of that type.'
+        : 'Not quite. [Expense] means an array containing Expense values.';
+      feedback.className = 'feedback ' + (ok ? 'good' : 'bad');
+    });
+  });
+</script>
+</body>
+</html>
